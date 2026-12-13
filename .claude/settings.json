@@ -1,0 +1,6 @@
+{
+  "agent": "kelly",
+  "enabledPlugins": {
+    "expo@claude-plugins-official": true
+  }
+}
