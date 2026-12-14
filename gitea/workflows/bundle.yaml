@@ -1,0 +1,32 @@
+name: Android bundle
+on:
+  push:
+    tags:
+      - '*'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@latest
+
+      - name: Check project type
+        id: detect
+        run: |
+          if [ -f "package.json" ]; then
+            echo "project_type=expo" >> $GITHUB_OUTPUT
+          elif [-f "gradlew" ] || [ -f "build.gradle" ] || [ -f "build.gradle.kts" ]; then
+            echo "project_type=gradle" >> $GITHUB_OUTPUT
+          else
+            echo "Unrecognized project structure"
+            exit 1
+          fi
+      - name: Setup node
+        if: steps.detect.output.project_type == 'expo'
+        uses: actions/setup-node@v7
+        cache: "npm"
+
+      - name: Install dependencies
+        if: steps.detect.output.project_type == 'expo'
+        run: npm ci
