@@ -28,6 +28,17 @@ jobs:
         with:
           cache: 'yarn'
 
-      - name: Install dependencies
+      - name: Install node dependencies
         if: steps.detect.outputs.project_type == 'expo'
         run: yarn install --immutable
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v6
+        with:
+          java-version: 17
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+      - name: Build
+        run: ./gradlew --no-daemon build
