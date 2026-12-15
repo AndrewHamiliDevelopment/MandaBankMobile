@@ -26,7 +26,7 @@ jobs:
         if: steps.detect.outputs.project_type == 'expo'
         uses: actions/setup-node@v7
         with:
-          cache: 'npm'
+          cache: 'yarn'
 
       - name: Install dependencies
         if: steps.detect.outputs.project_type == 'expo'
