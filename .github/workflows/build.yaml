@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@latest
+        uses: actions/checkout@v7
 
       - name: Check project type
         id: detect
@@ -23,11 +23,11 @@ jobs:
             exit 1
           fi
       - name: Setup node
-        if: steps.detect.output.project_type == 'expo'
+        if: steps.detect.outputs.project_type == 'expo'
         uses: actions/setup-node@v7
         with:
-          cache: 'npm'
+          cache: 'yarn'
 
       - name: Install dependencies
-        if: steps.detect.output.project_type == 'expo'
+        if: steps.detect.outputs.project_type == 'expo'
         run: npm ci
